@@ -1,0 +1,118 @@
+/* Narrow-screen, form and table rules for this tool's own interface.
+
+   The shared kit dresses a calculator: a column of fields and one result. A
+   shipment is a different shape — eleven blocks of fields, two editable tables
+   of rows, and a verdict that has to stay in sight while the tables are being
+   filled in. These rules let those shrink with the screen instead of widening
+   the page. Nothing here restyles the kit. */
+
+/* Grid and flex children refuse to shrink below their content unless told to.
+   A card holding a twelve-column table would otherwise stretch the page. */
+.cols > *, .row2 > *, .row3 > *, .row4 > * { min-width: 0; }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 20px 0 0; }
+.toolbar .saving { font-family: var(--mono); font-size: .76rem; color: var(--ink-3); margin-left: auto; }
+
+/* The entry column is a stack of cards; the side column holds the verdict. */
+.entry { display: grid; gap: 18px; }
+.entry section.card > h2 { display: flex; align-items: baseline; gap: 10px; }
+.entry section.card > h2 .count { font-family: var(--mono); font-size: .72rem; font-weight: 500; color: var(--ink-3); }
+.blurb { margin: -6px 0 16px; font-size: .85rem; color: var(--ink-3); }
+
+h2.spaced { margin-top: 24px; }
+.assumptions.spaced { margin-top: 20px; }
+
+/* Three and four fields across, collapsing with the screen. */
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 720px) {
+  .row3, .row4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .row2, .row3, .row4 { grid-template-columns: 1fr; }
+}
+
+textarea {
+  width: 100%; font: inherit; font-size: .95rem; padding: 11px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+  resize: vertical; min-height: 5.2rem;
+}
+textarea:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+input[type="date"] { width: 100%; max-width: 100%; }
+
+/* A checkbox and its words sit on one line and wrap together. */
+label.check { display: flex; gap: 9px; align-items: flex-start; font-size: .88rem; font-weight: 500; color: var(--ink-2); margin: 0 0 14px; }
+label.check input { width: 1.05rem; height: 1.05rem; margin: .22rem 0 0; flex: none; }
+
+/* A field that has been flagged by a check. */
+.field.flagged .inp input, .field.flagged select, .field.flagged textarea { border-color: var(--warn); }
+.field .said { font-size: .78rem; color: var(--warn); margin-top: 4px; }
+
+/* The two editable tables: goods and packing. They are read across, so every
+   figure column is tabular and only the description wraps. */
+.table-scroll { overflow-x: auto; }
+.rows { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 46rem; }
+.rows th, .rows td { text-align: left; padding: 6px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rows thead th {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3);
+  font-weight: 700; white-space: nowrap; border-bottom: 1px solid var(--line-2);
+}
+.rows th.num, .rows td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.rows input, .rows select { padding: 7px 8px; font-size: .85rem; border-radius: 7px; }
+.rows input.num { text-align: right; font-family: var(--mono); }
+.rows td.derived { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-2); white-space: nowrap; }
+.rows td.derived.bad { color: var(--bad); font-weight: 700; }
+.rows td.derived.good { color: var(--ok); }
+.rows tfoot td { font-weight: 700; border-top: 2px solid var(--line-2); border-bottom: none; font-family: var(--mono); text-align: right; }
+.rows tfoot td.label { font-family: var(--sans); text-align: left; }
+.rows tr.bad td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+.rows .w-desc { min-width: 15rem; }
+.rows .w-ref { width: 4.5rem; }
+.rows .w-code { width: 7.5rem; }
+.rows .w-small { width: 6rem; }
+.rows .w-kind { width: 7rem; }
+
+.rowbtn { font: inherit; font-size: .78rem; cursor: pointer; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); white-space: nowrap; }
+.rowbtn:hover { color: var(--ink); border-color: var(--ink-3); }
+.rowbtn.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+.empty { font-size: .85rem; color: var(--ink-3); padding: 10px 0; }
+
+/* The verdict. */
+#verdict { font-size: 1.45rem; line-height: 1.15; }
+.result-primary.bad { background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border-color: color-mix(in srgb, var(--bad) 32%, var(--line)); }
+.result-primary.bad .v { color: var(--bad); }
+.result-primary.good { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 32%, var(--line)); }
+.result-primary.good .v { color: var(--ok); }
+
+.breakdown td.agree { color: var(--ok); }
+.breakdown td.disagree { color: var(--bad); font-weight: 700; }
+.breakdown tr.bad td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+.breakdown .stated { font-family: var(--mono); font-size: .8rem; }
+.breakdown .on { display: block; font-size: .7rem; color: var(--ink-3); font-family: var(--sans); }
+
+/* What to look at, worst first. */
+.flags { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.flags li { border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: 8px; padding: 11px 13px; background: var(--surface-2); font-size: .86rem; color: var(--ink-2); }
+.flags li.blocker { border-left-color: var(--bad); }
+.flags li.check { border-left-color: var(--warn); }
+.flags li.note { border-left-color: var(--ink-3); }
+.flags li .what { display: block; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); margin-bottom: 3px; }
+.flags li .fix { display: block; margin-top: 5px; color: var(--ink-3); }
+.flags li .clash { display: block; margin-top: 5px; font-family: var(--mono); font-size: .78rem; color: var(--bad); }
+
+/* The kept shipments. */
+.kept { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.kept li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: .85rem; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.kept li .ref { font-family: var(--mono); font-weight: 700; }
+.kept li .who { color: var(--ink-3); }
+.kept li .sp { margin-left: auto; }
+
+/* What is and is not generated. */
+.docs { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.docs li { font-size: .8rem; }
+.docs li b { color: var(--ink-2); }
+.docs li span { color: var(--ink-3); }
+
+/* The endorsement the invoice will carry, shown as it will be printed. */
+.endorsement { font-family: var(--mono); font-size: .78rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; color: var(--ink-2); }

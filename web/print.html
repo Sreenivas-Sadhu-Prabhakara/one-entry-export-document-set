@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+  <title>The document set, laid out for printing · Open MSME</title>
+  <meta name="description" content="The export document set laid out as documents: the proforma and commercial invoices, the packing list, the weight and measurement list, the shipping marks, the forwarding instructions and the cross-document tie-out.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/print.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body class="sheet">
+  <div class="wrap">
+    <div class="screen-only toolbar">
+      <a class="btn ghost" href="index.html">Back to the shipment</a>
+      <button class="btn primary" type="button" id="p-print">Print this document</button>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+
+    <nav class="screen-only picker" id="p-picker" aria-label="Documents in the set"></nav>
+
+    <div class="note screen-only" id="p-problem" hidden></div>
+
+    <article id="p-document" hidden>
+      <header class="dochead">
+        <h1 id="p-heading">Export document, laid out for printing</h1>
+        <p class="purpose" id="p-purpose"></p>
+        <div class="endorsement" id="p-endorsement" hidden></div>
+        <div class="parties" id="p-parties"></div>
+        <table class="meta"><tbody id="p-meta"></tbody></table>
+      </header>
+
+      <div id="p-tables"></div>
+
+      <section class="totals" id="p-totals-section" hidden>
+        <table class="acct totals-table"><tbody id="p-totals"></tbody></table>
+        <div class="words" id="p-words" hidden></div>
+      </section>
+
+      <section id="p-declarations-section" hidden>
+        <h2>Declaration</h2>
+        <ul class="plain" id="p-declarations"></ul>
+      </section>
+
+      <section id="p-notes-section" hidden>
+        <ul class="plain quiet" id="p-notes"></ul>
+      </section>
+
+      <section class="signatures" id="p-signatures"></section>
+
+      <footer class="docfoot">
+        <p id="p-foot"></p>
+      </footer>
+    </article>
+  </div>
+
+  <script src="assets/print.js"></script>
+</body>
+</html>

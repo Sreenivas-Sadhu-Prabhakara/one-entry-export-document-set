@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+  <title>Export document set from one entry of the shipment · Open MSME</title>
+  <meta name="description" content="Enter the shipment once and get a commercial invoice, packing list, weight and measurement list, shipping marks and forwarding instructions whose figures agree with each other — or a named disagreement instead.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/layout.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <span class="brand"><span class="dot"></span><b>Open MSME</b><span class="tag">export documents</span></span>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Exports &amp; trade compliance &middot; India &amp; the Philippines</div>
+        <h1>Export document set from one entry of the shipment</h1>
+        <p class="lede">Enter the shipment once. The proforma invoice, the commercial invoice, the packing list, the weight and measurement list, the shipping marks and the forwarding instructions are all derived from that one record &mdash; and before the set is handed over, every figure that appears on more than one document is worked out a second time and compared. A set whose documents disagree is not produced; the disagreement is named instead.</p>
+        <div class="who">
+          <span class="pill">Small exporters making their own paperwork</span>
+          <span class="pill reg">Rule 46 CGST Rules &middot; NIRC s.113 &middot; Incoterms 2020 &middot; HS / ITC(HS) &middot; UCP 600 art. 14(c)</span>
+          <span class="pill">Runs offline &middot; one binary</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="toolbar" id="toolbar">
+        <button class="btn primary" type="button" id="open-set">Open the document set</button>
+        <button class="btn ghost" type="button" id="load-in">Load the worked Indian shipment</button>
+        <button class="btn ghost" type="button" id="load-ph">Load the worked Philippine shipment</button>
+        <button class="btn ghost" type="button" id="start-new">Start a new shipment</button>
+        <span class="saving" id="saving" aria-live="polite"></span>
+      </div>
+
+      <div class="note" id="no-script">This page is the interface to the tool running on your own machine, and it needs JavaScript to draw itself. Nothing it does leaves the machine.</div>
+
+      <div class="cols calc">
+        <div class="entry" id="form"></div>
+
+        <div class="side">
+          <section class="card sticky" id="verdict-card">
+            <h2>Does the set tie out?</h2>
+            <div class="result-primary">
+              <div class="k">Cross-document check</div>
+              <div class="v" id="verdict">&mdash;</div>
+              <div class="sub" id="verdict-sub">Enter the shipment and this says whether the documents agree.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="breakdown" id="tie-table">
+                <thead>
+                  <tr><th>Figure</th><th class="num">As stated</th><th class="num">Agrees</th></tr>
+                </thead>
+                <tbody id="tie-body"></tbody>
+              </table>
+            </div>
+
+            <h2 class="spaced">What to look at</h2>
+            <ul class="flags" id="findings"></ul>
+
+            <div class="btnrow">
+              <a class="btn ghost" id="dl-tie" href="/api/tie-out.csv">Tie-out as CSV</a>
+              <a class="btn ghost" id="dl-checks" href="/api/checks.csv">Checks as CSV</a>
+              <a class="btn ghost" id="dl-lines" href="/api/lines.csv">Invoice lines as CSV</a>
+              <a class="btn ghost" id="dl-packing" href="/api/packing.csv">Packing as CSV</a>
+            </div>
+
+            <details class="assumptions spaced">
+              <summary>What this tool does and does not produce</summary>
+              <div id="generated"></div>
+            </details>
+
+            <p class="note" id="where">&nbsp;</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

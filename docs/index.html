@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Export document set from one entry of the shipment · Open MSME</title>
+  <meta name="description" content="A free single-binary tool for small exporters in India and the Philippines: enter the shipment once and get a commercial invoice, packing list, weight and measurement list, shipping marks and forwarding instructions whose figures agree with each other — or a named disagreement instead of a set.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Export document set from one entry of the shipment · Open MSME">
+  <meta property="og:description" content="The commonest reason an export document set is rejected is figures that disagree between the invoice and the packing list. Enter the shipment once, derive every document from it, and refuse a set that does not tie out.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">export documents</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Exports &amp; trade compliance &middot; India &amp; the Philippines</div>
+        <h1>Export document set from one entry of the shipment</h1>
+        <p class="lede">The commonest reason a set of export documents is sent back is not a missing stamp. It is that the invoice says a hundred and twenty cartons and the packing list says a hundred and eighteen &mdash; the same shipment, typed into three documents on three different afternoons. This tool holds the shipment once, derives every document from it, and before it hands the set over it works out every shared figure a second time and compares them. A set whose documents disagree is not produced. The disagreement is named instead.</p>
+        <div class="who">
+          <span class="pill">Small exporters making their own paperwork</span>
+          <span class="pill reg">Rule 46, CGST Rules 2017 &middot; NIRC s.113 &middot; Incoterms 2020 &middot; HS / ITC(HS) / AHTN &middot; UCP 600 art. 14(c)</span>
+          <span class="pill">Runs offline &middot; one binary &middot; MIT</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="prose">
+        <h2>What it does</h2>
+        <p>You enter the shipment once: the parties, the delivery term, the currency, the goods, and the packing &mdash; so many cartons of so much each, at a weight and a size each. From that one record it produces six documents and a seventh sheet for your own file:</p>
+        <div class="featgrid">
+          <div class="feat">
+            <h3>Proforma invoice</h3>
+            <p>The offer, in the form of an invoice, that a buyer accepts and opens a letter of credit against. It carries no tax endorsement, because an offer is not a tax invoice.</p>
+          </div>
+          <div class="feat">
+            <h3>Commercial invoice</h3>
+            <p>Parties, goods, tariff codes, delivery term, charges, total, the amount in words, the export endorsement your market requires, and your own declaration.</p>
+          </div>
+          <div class="feat">
+            <h3>Packing list</h3>
+            <p>What is in each package, with the package numbers, and the invoiced quantity printed beside the packed one so a checker can see they agree. No prices: it travels with the goods.</p>
+          </div>
+          <div class="feat">
+            <h3>Weight and measurement list</h3>
+            <p>Net, tare and gross per package and in total, the size of each package, the cubic measurement, and what the carrier will charge the shipment on.</p>
+          </div>
+          <div class="feat">
+            <h3>Shipping marks and numbers</h3>
+            <p>What is stencilled on the outside, group by group, with each group's package numbers and the country-of-origin marking.</p>
+          </div>
+          <div class="feat">
+            <h3>Forwarding instructions</h3>
+            <p>What to book and how to make the transport document out, including whether it is to say freight prepaid or freight collect &mdash; which follows from the delivery term.</p>
+          </div>
+          <div class="feat">
+            <h3>Cross-document tie-out</h3>
+            <p>Every figure that appears on more than one document, as each document states it, with a second derivation beside them. Not an export document: the proof that the set hangs together.</p>
+          </div>
+        </div>
+
+        <h2>Cross-document consistency is the product</h2>
+        <p>Deriving six documents from one record stops most mismatches by construction. It does not stop all of them, because a mistake in the deriving would put the same wrong figure on all six, consistently. So the tool does the arithmetic twice, by two different routes, and compares the answers:</p>
+        <ul>
+          <li><strong>Each document records what it printed.</strong> As it is built, every document notes the figures on it that also appear elsewhere in the set &mdash; the number of packages, the net and gross weights, the cubic measurement, the currency, the sum of the line values, the invoice total, the highest package number, and the quantity of every line.</li>
+          <li><strong>The shipment is then added up again, separately.</strong> A plain walk over the lines and the packages, using none of the machinery the documents were built with. That second derivation takes part in the comparison as though it were another document.</li>
+          <li><strong>Every figure is compared against every other statement of it.</strong> As a whole number on its own scale, not as printed text, so two documents that print the same figure to a different number of places still agree.</li>
+          <li><strong>A disagreement stops the set.</strong> Not with a warning &mdash; the documents a buyer, a bank or a customs broker would read are not produced at all. What comes out instead is the figure in dispute, the two documents, what each one says, and the difference between them.</li>
+        </ul>
+        <p>The tie-out sheet is produced either way, because it is the sheet that names the problem. In the worked example that ships with the tool, eleven figures appear on more than one document; the invoice and the packing list between them state the quantity of every line twice, and the number of packages appears on all six.</p>
+        <p>Alongside that, the shipment is checked against itself before any of it is printed. The checks that stop a set are the ones that would make a document wrong rather than merely incomplete: a line invoiced and not packed, packages packed against a line that is not on the invoice, a gross weight below its net, a sea-only delivery term on an air shipment, a CIF sale with nothing insured, an invoice drawn over its letter of credit or in another currency, a GSTIN that fails its own check digit. The rest are listed as things to look at: a tariff code shorter than your market files at, a sum insured below what the rules call for, a package nobody measured.</p>
+
+        <h2>Who it's for</h2>
+        <p>The exporter who makes their own documents: a small manufacturer or merchant exporter in India or the Philippines, typing the same order into a Word invoice, an Excel packing list and a forwarder's booking form. It suits whoever <em>prepares</em> the set &mdash; the person who has to produce the figures and then answer for them when a bank queries one.</p>
+        <p>It assumes a shipment with a buyer, goods at a price, and packing you can weigh and measure. It needs no accounting system, no spreadsheet licence and no internet connection.</p>
+
+        <h2>The rules it implements</h2>
+        <p>Most of an export document set has no prescribed form at all. A commercial invoice and a packing list are commercial documents: what goes on them is set by the buyer's requirements, the bank's, and the importing country's customs, not by a form anyone publishes. What <em>is</em> prescribed, and what this tool applies, is narrower:</p>
+
+        <h3>India</h3>
+        <ul>
+          <li><strong>Rule 46 of the Central Goods and Services Tax Rules, 2017</strong> sets the particulars of a tax invoice, and its proviso requires an export invoice to carry one of two endorsements: <strong>&ldquo;SUPPLY MEANT FOR EXPORT ON PAYMENT OF INTEGRATED TAX&rdquo;</strong> or <strong>&ldquo;SUPPLY MEANT FOR EXPORT UNDER BOND OR LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX&rdquo;</strong>, as the case may be. The tool prints the endorsement in the rule's own words, prominently, on the commercial invoice and not on the proforma. The rule's full form also covers a supply to a special economic zone unit or developer for authorised operations; an exporter shipping to an SEZ should use that form of words instead.</li>
+          <li>The rate of integrated tax, where the export is made on payment of it, depends on the goods and not on the fact of export. <strong>This tool ships no default rate</strong>: it asks for the rate off the notification for your tariff heading, and refuses to produce the set until you give one.</li>
+          <li><strong>The Importer-Exporter Code</strong> is the exporter's ten-character PAN. <strong>The GSTIN</strong> is fifteen characters carrying its own check digit, which the tool computes and compares; it also checks that the PAN inside the GSTIN is the IEC, because both are tied to the same PAN and a mismatch means one of the two came off another entity's paperwork.</li>
+          <li>An Indian shipping bill is filed at <strong>eight digits</strong> of the ITC(HS) tariff. A six-digit code is flagged rather than refused: six digits is the international part, and an exporter who has not yet got the national digits still needs a proforma to quote from.</li>
+        </ul>
+
+        <h3>The Philippines</h3>
+        <ul>
+          <li>An export sale of goods is a <strong>zero-rated sale</strong> for value-added tax, and the National Internal Revenue Code requires the term to be written or printed prominently on the face of the invoice. The tool prints <strong>&ldquo;ZERO-RATED SALE&rdquo;</strong> on the commercial invoice.</li>
+          <li>A sales invoice carries the seller's registered name, address and <strong>Taxpayer Identification Number</strong>: nine digits with a branch code after it. The tool checks the shape of the TIN and nothing more &mdash; it does not compute a check digit, so a number of the right shape may still not be the exporter's.</li>
+          <li>The ASEAN Harmonised Tariff Nomenclature runs to <strong>eight digits</strong>, and a shorter code is flagged the same way.</li>
+        </ul>
+
+        <h3>Both markets</h3>
+        <ul>
+          <li><strong>The Harmonized System</strong> of the World Customs Organization classifies goods internationally at <strong>six digits</strong>; national tariffs add digits beyond that. The tool normalises a tariff code to digits, checks it runs in pairs and is at least six long, and prints it the way a tariff schedule does.</li>
+          <li><strong>Incoterms 2020</strong>, published by the International Chamber of Commerce, has <strong>eleven rules</strong>. Seven suit any mode of carriage; <strong>FAS, FOB, CFR and CIF are for sea and inland waterway carriage only</strong>, because they put delivery alongside or on board a vessel. The tool refuses one of those four on an air or road shipment and names the rule to use instead. It requires the named port or place that completes the rule, because the three letters on their own do not say where cost and risk pass. It knows which rules put the main carriage on the seller &mdash; and therefore whether freight belongs in the invoice value and whether the transport document says freight prepaid or freight collect &mdash; and which two oblige the seller to insure: <strong>CIF</strong> at minimum cover and <strong>CIP</strong> at all-risks cover, a difference the 2020 edition introduced. Insurance is for at least <strong>110% of the contract value</strong>. The tool names the rules and applies these consequences; it does not reproduce the rules, which are the ICC's and are worth reading in full before a contract is signed.</li>
+          <li><strong>Article 14(c) of UCP 600</strong> gives a presentation period of <strong>twenty-one calendar days</strong> after the date of shipment where a credit states none, and in any event not later than the credit's expiry. The tool works the deadline out from the shipment date and shows it. A credit that states its own period overrides it.</li>
+          <li><strong>ISO 4217</strong> decides the decimal places. An invoice in Japanese yen has none, one in Kuwaiti dinars has three, and the amount in words names the currency's own units. <strong>ISO 3166-1 alpha-2</strong> is checked for shape where a country code is given.</li>
+        </ul>
+
+        <h2>Which documents it produces, and which it does not</h2>
+        <p>This matters more than the feature list. An exporter who thinks the tool produced a document it did not has an incomplete file at the gateway.</p>
+        <p><strong>Produced here, in full, from the shipment you enter:</strong> the proforma invoice, the commercial invoice, the packing list, the weight and measurement list, the shipping marks and numbers, the forwarding instructions, and the cross-document tie-out sheet. None of these has a prescribed form; their content is set by your buyer, your bank and the importing country, and the tool prints what it can derive and says what it has assumed.</p>
+        <p><strong>Not produced here.</strong> Most are somebody else's document to issue, and the rest are on forms this tool will not invent:</p>
+        <ul>
+          <li><strong>Certificate of origin</strong>, preferential or non-preferential &mdash; issued on a prescribed form by a chamber of commerce, an export promotion council or another designated authority, and the form differs by trade agreement and by destination.</li>
+          <li><strong>Bill of lading, sea waybill or air waybill</strong> &mdash; issued by the carrier or its agent on the carrier's own form against your shipping instructions. A bill of lading is also a document of title.</li>
+          <li><strong>Shipping bill or export declaration</strong> &mdash; filed electronically with the customs system by you or your customs broker.</li>
+          <li><strong>Insurance policy or certificate</strong> &mdash; issued by the insurer against the cover actually taken out. What this tool records is what you told it you insured, which is not evidence of cover.</li>
+          <li><strong>Inspection, phytosanitary, fumigation, health or analysis certificates</strong> &mdash; issued by the inspecting authority or laboratory after an inspection or a test.</li>
+          <li><strong>Dangerous-goods declaration</strong> &mdash; a prescribed form under the rules for the mode of carriage, signed by a trained and certified person. That is a safety matter, not a paperwork one.</li>
+          <li><strong>Beneficiary's certificate</strong>, and anything else whose exact wording a letter of credit dictates &mdash; the credit states the words, and wording of this tool's invention would be a discrepancy on the document's face.</li>
+          <li><strong>Bill of exchange or draft</strong> &mdash; its form depends on the drawee, the bank and the law of the place it is drawn in.</li>
+        </ul>
+        <p>The tool also lists these on screen, next to what it did produce, so the list cannot drift out of date relative to the code.</p>
+
+        <h2>Install &amp; run</h2>
+        <p>One binary, standard library only, no external dependencies at all.</p>
+        <pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/one-entry-export-document-set.git
+cd one-entry-export-document-set
+go build -o export-documents .
+./export-documents
+
+# or, without building first
+go run .</code></pre>
+        <p>Then open <code>http://127.0.0.1:8080</code>. Two flags, if you want them:</p>
+        <pre><code>./export-documents -addr 127.0.0.1:9000 -data /path/to/shipment.json</code></pre>
+        <p>Load one of the two worked shipments to see the whole set before you type anything of your own: a knitwear consignment from Tiruppur to Hamburg on CIF terms against a letter of credit, and rattan furniture from Cebu to California on FOB terms where the buyer and the consignee are different parties.</p>
+
+        <h2>What it stores</h2>
+        <p>One JSON file beside the binary, written atomically and readable in any text editor &mdash; it is your record, not a database. It holds the shipment you are working on and up to a hundred kept copies, so the next shipment to the same buyer starts from the last one and you change what changed. The file is written private to your user.</p>
+        <p>Nothing leaves the machine. The tool binds to <code>127.0.0.1</code>, makes no outbound network call of any kind, and has no telemetry, no analytics and no fonts or scripts from anywhere else. It is connected to no portal, no customs system and no bank, and it files nothing and sends nothing. You print the documents and send them yourself.</p>
+
+        <h2>Features</h2>
+        <div class="featgrid">
+          <div class="feat">
+            <h3>Packed against invoiced, while you type</h3>
+            <p>Every line's invoiced quantity beside what the packing comes to, and whether they agree. This is the figure a set is usually rejected for, and it is on screen before anything is printed.</p>
+          </div>
+          <div class="feat">
+            <h3>Figures that cannot drift</h3>
+            <p>Nothing is held as a floating-point number. Money is in ten-thousandths of a major unit, quantity in thousandths, weight in grams, volume in cubic millimetres. Each figure is rounded once, where it becomes a figure on a document.</p>
+          </div>
+          <div class="feat">
+            <h3>Amounts in words, per currency</h3>
+            <p>Correct for the currency's own minor unit and grouping: rupees in lakhs and crores, dollars in millions, no minor part at all for the yen, three digits of fils for a dinar.</p>
+          </div>
+          <div class="feat">
+            <h3>Packages numbered by construction</h3>
+            <p>Package numbers run consecutively across the groups, so the marks, the packing list and the weight list carry the same ranges and cover every package exactly once.</p>
+          </div>
+          <div class="feat">
+            <h3>What the carrier will charge on</h3>
+            <p>Volumetric and chargeable weight for air, freight tons on the weight-or-measurement basis for sea, from the same packing. A package nobody measured leaves the cubic measurement marked incomplete rather than short.</p>
+          </div>
+          <div class="feat">
+            <h3>The right parties on the right documents</h3>
+            <p>The invoice to whoever owes the money, the packing list and transport document to whoever receives the goods, the notify party where there is one &mdash; and a note on the document saying which way a blank was resolved.</p>
+          </div>
+          <div class="feat">
+            <h3>Registration numbers checked</h3>
+            <p>A GSTIN against its own check digit and against the IEC's PAN; an IEC and a TIN against their shapes; a tariff code against the length your market files at.</p>
+          </div>
+          <div class="feat">
+            <h3>Printable, and exportable</h3>
+            <p>Each document laid out as a document, in light and dark, printing clean on paper. The lines, the packing, the tie-out and the checks also come out as CSV for your own file.</p>
+          </div>
+        </div>
+
+        <h2>Assumptions</h2>
+        <details class="assumptions">
+          <summary>The figures this build ships with, and what it assumes</summary>
+          <p><strong>No statutory rate is assumed.</strong> The one rate the tool uses &mdash; integrated tax on an export made on payment of it &mdash; has no default, because it depends on the goods. You enter it from the notification for your tariff heading, and the set is refused until you do.</p>
+          <p><strong>Insurance at 110%.</strong> <code>InsuranceMinimumPct</code> is 110%: what Incoterms 2020 obliges a CIF or CIP seller to insure for, as a percentage of the contract value. A letter of credit often calls for the same figure and occasionally for more, so it is a floor and not a ceiling.</p>
+          <p><strong>Presentation period of 21 days.</strong> <code>UCPPresentationDays</code> is 21 calendar days after shipment, which is what article 14(c) of UCP 600 supplies when a credit states no period. A credit that states its own overrides it, and you can enter that.</p>
+          <p><strong>Air volumetric divisor of 6,000.</strong> <code>AirVolumetricDivisor</code> is 6,000 cubic centimetres to the kilogramme, the air cargo industry's standard figure and what a forwarder's quotation assumes unless it says otherwise. It is a commercial convention, not a regulation, and a courier or express service may use 5,000 or another figure of its own, so the shipment carries a field for it: enter the divisor your quotation was made on and every document shows the chargeable weight worked out on that figure, with the divisor printed beside it. Chargeable weight is the greater of gross and volumetric, rounded <em>up</em> to the next half kilogramme (<code>AirChargeableStepGrams</code> = 500).</p>
+          <p><strong>A freight ton of 1,000 kg.</strong> <code>SeaFreightTonKg</code> is 1,000: on the weight-or-measurement basis sea freight on a part container load is quoted on, one freight ton is one cubic metre or one thousand kilogrammes, whichever gives the carrier the greater figure. Also a convention, and a carrier may quote otherwise.</p>
+          <p><strong>Tariff code lengths.</strong> <code>HSMinimumDigits</code> is 6, the Harmonized System subheading. <code>HSDigitsIN</code> and <code>HSDigitsPH</code> are both 8, which is what the ITC(HS) and the AHTN run to. Confirm the length your own filing needs: some tariff lines are published longer still.</p>
+          <p><strong>Rounding.</strong> Half away from zero &mdash; 2.5 to 3 and &minus;2.5 to &minus;3 &mdash; which is how an invoice clerk rounds and what a bank checking a total expects to find. A line's value is rounded once, where it becomes a figure on the invoice; the total is the sum of the figures printed above it, never the rounding of an unrounded sum.</p>
+          <p><strong>Currencies.</strong> This build carries twenty currencies with the minor units ISO 4217 gives them. A code of the right shape that it does not carry is still usable: the amounts are shown to two decimal places, the amount in words names the units generically, and the invoice says so on its face rather than assuming in silence.</p>
+          <p><strong>Prices on a packing list.</strong> There are none, on purpose. A packing list travels with the goods, is opened by a warehouse and read at a gateway, and the commercial terms of the sale are not in question there. The same goes for the weight list and the marking sheet.</p>
+          <p><strong>The declaration on the invoice.</strong> The wording the tool offers &mdash; that the invoice shows the actual price, that no other invoice has been or will be issued, and that the particulars are true &mdash; is a common form of words and not a prescribed one. Edit it to what your buyer, your bank and the importing country ask for.</p>
+          <p><strong>Dates.</strong> A tenor in months lands on the same day of the later month, or on that month's last day where it has no such day: three months from 30 November is 28 February, or 29 February in a leap year, and one month from 31 January is the last day of February. A presentation period runs in calendar days. Both are tested on the month-end and leap-year cases.</p>
+          <p><strong>What it does not do.</strong> It computes no duty, no drawback, no refund and no freight rate. It decides nothing about classification, valuation or origin &mdash; those are yours and your broker's. It checks a document set against itself; it does not check it against a letter of credit clause by clause, and it is not a substitute for reading the credit.</p>
+        </details>
+
+        <div class="note">This tool prepares documents and checks them against each other. It is not advice, it is not a filing, and it is connected to no portal, customs system or bank. It cannot tell you whether a figure is <em>right</em> &mdash; a quantity entered wrong once will be on every document in the set, consistently. Check every quantity against what was actually packed, every tariff code against the tariff, and the whole set against your buyer's and your bank's stated requirements, before it leaves your hands. Where a statutory figure is involved, confirm the current position with the authority or your own adviser: rules change, and this page states what this build assumes rather than what is in force today.</div>
+
+        <h2>Licence</h2>
+        <p>MIT licensed, free forever, and open to read line by line &mdash; including the rules it applies, which live in one small package whose tests cover the amount in words at zero, at exactly one, at the hundreds boundary and in lakhs; a carton more and a carton less than the invoice; a line invoiced and never packed; packages against a line that is not there; a sea-only term on an air shipment; a CIF sale with nothing insured; an invoice over its credit; a GSTIN with two characters transposed; and a tenor landing on the end of February in a leap year.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+</body>
+</html>
